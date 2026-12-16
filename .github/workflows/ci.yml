@@ -77,21 +77,15 @@ jobs:
       - name: Test
         run: ctest --test-dir build-sanitized --output-on-failure
 
-  publish-demo:
-    name: Publish verified demo
+  package-demo:
+    name: Prepare verified demo
     needs: [host-build-and-test, sanitizers]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact: github-pages-${{ github.run_attempt }}
     steps:
       - name: Check out the tested commit
         uses: actions/checkout@v6
@@ -105,15 +99,34 @@ jobs:
       - name: Capture fresh evidence from the published commit
         run: python3 scripts/create_demo.py --build-dir build --output build/site/index.html
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
       - name: Upload the demo and evidence only
         uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: build/site
 
+  publish-demo:
+    name: Publish verified demo
+    needs: package-demo
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # Reuse the producer's name even when only this job is retried.
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
+        with:
+          artifact_name: ${{ needs.package-demo.outputs.artifact }}

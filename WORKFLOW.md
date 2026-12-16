@@ -128,8 +128,15 @@ Local execution evidence is recorded in the README verification snapshot.
   need a manual smoke check; the existing browser tests cover the embedded
   viewer. The desktop wrapper does not add hardware execution or validation.
 - **Documentation:** [desktop setup and usage](desktop/README.md) covers offline
-  launch, prerequisites, controls, updates, and installed files. Desktop source
-  changes are local; the existing public demo remains available at its URL.
+  launch, prerequisites, controls, updates, and installed files.
+
+## December 16, 2026 verification
+
+Nine C protocol cases, 15 HAL mock cases, six simulator modes and 24 Python
+tests passed locally. The timeout regression checks that a detected outage
+stays active until the next accepted frame, even after a full tick cycle.
+The Pages workflow packages the tested demo in a separate job and names each
+upload by its build attempt. A deployment retry uses that same artifact.
 
 ## Change record — 2026-10-01
 
