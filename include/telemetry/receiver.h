@@ -49,8 +49,9 @@ telemetry_status_t telemetry_receiver_process(telemetry_receiver_t *receiver,
                                               telemetry_decoded_t *decoded);
 
 /**
- * Detect a transition into timeout. Uses unsigned subtraction, so the check is
- * safe across a single uint32_t millisecond counter rollover.
+ * Return whether a timeout is active. Check often enough to observe the
+ * deadline before the uint32_t age wraps. Once detected, an outage counts
+ * once and stays active until the next accepted frame.
  */
 bool telemetry_receiver_check_timeout(telemetry_receiver_t *receiver,
                                       uint32_t now_ms);

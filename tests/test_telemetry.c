@@ -241,6 +241,32 @@ static void test_timeout_transition_and_rollover(void)
     EXPECT_TRUE(!receiver.timed_out);
 }
 
+static void test_outage_survives_full_tick_cycle(void)
+{
+    telemetry_receiver_t receiver;
+    telemetry_decoded_t decoded;
+    uint8_t frame[TELEMETRY_FRAME_SIZE];
+
+    telemetry_receiver_init(&receiver, 32U);
+    encode_sequence(1U, frame);
+    EXPECT_EQ(TELEMETRY_OK, telemetry_receiver_process(
+        &receiver, frame, sizeof(frame), 100U, &decoded));
+    EXPECT_TRUE(telemetry_receiver_check_timeout(&receiver, 133U));
+    EXPECT_TRUE(telemetry_receiver_check_timeout(&receiver, UINT32_MAX));
+    EXPECT_TRUE(telemetry_receiver_check_timeout(&receiver, 100U));
+    encode_sequence(3U, frame);
+    EXPECT_EQ(TELEMETRY_ERR_SEQUENCE, telemetry_receiver_process(
+        &receiver, frame, sizeof(frame), 101U, &decoded));
+    EXPECT_TRUE(telemetry_receiver_check_timeout(&receiver, 102U));
+    EXPECT_EQ(1U, receiver.stats.timeout_events);
+    encode_sequence(4U, frame);
+    EXPECT_EQ(TELEMETRY_OK, telemetry_receiver_process(
+        &receiver, frame, sizeof(frame), 103U, &decoded));
+    EXPECT_TRUE(!telemetry_receiver_check_timeout(&receiver, 135U));
+    EXPECT_TRUE(telemetry_receiver_check_timeout(&receiver, 136U));
+    EXPECT_EQ(2U, receiver.stats.timeout_events);
+}
+
 int main(void)
 {
     run_test(test_crc_standard_check_vector, "crc standard check vector");
@@ -251,6 +277,7 @@ int main(void)
     run_test(test_receiver_sequence_wrap_and_recovery,
              "receiver sequence wrap and recovery");
     run_test(test_receiver_error_counters, "receiver error counters");
+    run_test(test_outage_survives_full_tick_cycle, "outage persists until acceptance");
     run_test(test_timeout_transition_and_rollover,
              "timeout transition and timer rollover");
 

@@ -265,7 +265,7 @@ def capture_evidence(root: Path, build_dir: Path) -> dict[str, object]:
         })
     suites = []
     for suite_id, title, name, total in (
-        ("protocol", "C protocol host tests", "telemetry_tests", 8),
+        ("protocol", "C protocol host tests", "telemetry_tests", 9),
         ("hal", "STM32 adapter with HAL/CMSIS mocks", "telemetry_hal_tests", 15),
     ):
         executable = executables[name]
@@ -326,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
     except (DemoError, OSError) as error:
         print(f"Demo capture failed: {error}", file=sys.stderr)
         return 1
-    print(f"Captured 6 simulator scenarios, 8 protocol cases, and 15 HAL mock cases.\nDemo: {output}")
+    print(f"Captured 6 simulator scenarios, 9 protocol cases, and 15 HAL mock cases.\nDemo: {output}")
     return 0
 
 

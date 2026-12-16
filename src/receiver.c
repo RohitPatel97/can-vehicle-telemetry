@@ -75,21 +75,20 @@ telemetry_status_t telemetry_receiver_process(telemetry_receiver_t *receiver,
 bool telemetry_receiver_check_timeout(telemetry_receiver_t *receiver,
                                       uint32_t now_ms)
 {
-    bool expired;
-
     if (receiver == NULL || !receiver->synchronized ||
         receiver->timeout_ms == 0U) {
         return false;
     }
 
-    expired = (uint32_t)(now_ms - receiver->last_accepted_ms) >
-              receiver->timeout_ms;
-    if (expired && !receiver->timed_out) {
+    /* After a full tick cycle the modular age looks small again. Only an
+     * accepted frame can end an outage we have already observed. */
+    if (!receiver->timed_out &&
+        (uint32_t)(now_ms - receiver->last_accepted_ms) > receiver->timeout_ms) {
         receiver->timed_out = true;
         ++receiver->stats.timeout_events;
     }
 
-    return expired;
+    return receiver->timed_out;
 }
 
 telemetry_status_t telemetry_receiver_note_can_error(

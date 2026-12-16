@@ -110,6 +110,27 @@ Local execution evidence is recorded in the README verification snapshot.
   Physical CAN/UART validation and complete Cube firmware compilation remain
   pending; publication does not expand those claims.
 
+## Windows desktop app — 2026-11-13
+
+- **Problem:** the walkthrough required opening HTML in a browser or following
+  the hosted link; the user wanted an independently launched desktop app.
+- **Solution:** a native WinForms/WebView2 executable loads an installed copy
+  of the offline viewer. A PowerShell installer builds it with the Windows
+  .NET Framework compiler, verifies the pinned NuGet SDK checksum, includes
+  runtime libraries and notices, and creates desktop and Start menu shortcuts.
+  The app includes Home, full-screen mode, evidence export, and an online link.
+- **Observed result:** compilation passed with warnings as errors. The installed
+  app launched in its own window, displayed local content, and exited normally
+  with code 0. Visual inspection identified and corrected status-bar contrast.
+  Installed HTML/JSON hashes and shortcut targets were checked. This local
+  installation uses the published clean capture from `79570119f093`.
+- **Verification limit:** native full-screen and Save dialog interaction still
+  need a manual smoke check; the existing browser tests cover the embedded
+  viewer. The desktop wrapper does not add hardware execution or validation.
+- **Documentation:** [desktop setup and usage](desktop/README.md) covers offline
+  launch, prerequisites, controls, updates, and installed files. Desktop source
+  changes are local; the existing public demo remains available at its URL.
+
 ## Change record — 2026-10-01
 
 - **Problem:** after processing its 16-frame budget, the adapter compared the

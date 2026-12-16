@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-13T18:56:54Z",
-  "git_revision": "cbab992e21dae5d1ae285c5838a61f6ce6005c6b",
+  "generated_at": "2026-12-16T19:06:11Z",
+  "git_revision": "79570119f093ecd5b41473977acb4bdcbc8d2aa5",
   "working_tree_dirty": true,
   "source_sha256": {
     "CMakeLists.txt": "1ee1a47f05176c26b565aab4179d3fb0430d4972dfc76f8edafd7ac1de6dbe71",
     "apps/simulator.cpp": "a1adddc40f5068393c9ff6e3aee2fcfa9a3e2d114c5d51108f3b12b60d10d752",
     "demo/template.html": "f355fe772cd5595268f966577f5c16c2e379f91de801b4e9c367eeae36aa4367",
     "include/telemetry/protocol.h": "37ae840d034a311b6813f4746ac946e2e96056194ba59e60af52b658a009b51b",
-    "include/telemetry/receiver.h": "72a1188aac9914d01e1b2db242b973b7c2621cf0e040c8dbb81719ec95fc0530",
+    "include/telemetry/receiver.h": "cd01a4f5f3e605cf3e0971603f87766ac86d9ee38c6fe07e377189f81ac4acdb",
     "platform/stm32f446re/telemetry_stm32_hal.c": "425836f92fad62b20d407a35e25bb37feb2d66548e0b67d9dd000310bb3dd4ab",
     "platform/stm32f446re/telemetry_stm32_hal.h": "c13a39f8090651d5663b3f94d88e6c8e5e9252cdc591fe6a26dddd638281353f",
-    "scripts/create_demo.py": "8f7900c152ffc87d46f0586b33774ab12a6ee73f8582350749a2a8deac3a98d7",
+    "scripts/create_demo.py": "ab12987508ecc2a96bcdbbd48b8ea392245b4643daf39d8d407d4cd25498320a",
     "src/protocol.c": "eee799dbdc005103fa005c2d62db10bb29507cd47ee82c7a798d02c004b2d86f",
-    "src/receiver.c": "8cc8607f5601824792c3d953c4a617f5e9e901c4ce95ff98c8458d3399f80406",
+    "src/receiver.c": "2a7e366a208c65d4c582501e0f35946439489358dd3e89596a74ccc5624074ef",
     "tests/mocks/stm32f4xx_hal.h": "63ad7da6a9e186cbd30bf26d347d251f9b95918bf0c1a67dcd42ad51f5523f2b",
     "tests/test_demo.py": "78960c52da66b66467a1d0cf39fc6bb3cfee2332fa73e016bbaf096b02f51f70",
     "tests/test_stm32_hal.c": "e71f04f7f388ec6758214b84b93dc4c250deed8f6fc93c36fbdf18a43b05c496",
-    "tests/test_telemetry.c": "42e7423adc02f80f9f857006ca657c323fa30261d0c8415001e1345632bb0763"
+    "tests/test_telemetry.c": "0b32fd942c4e47bb01dc27f3ee98c5c3b87dc98dfb1ab76a78c7c746dfaf053f"
   },
   "binary_sha256": {
-    "build-review/telemetry_sim.exe": "6cbdde6c1346b2d892f0e4186bd56709880a3c87acb588bb31c45273328eb724",
-    "build-review/telemetry_tests.exe": "3b4d6ef6c43c86a988a1b6dd2cb252e8bf04ec9f3a8f3ac091393b4ff1adb278",
-    "build-review/telemetry_hal_tests.exe": "a3e0ddd0c0f0709d900e00e9f162921337a36e412ac9ce8cde557118163928ba"
+    "build/refresh/telemetry_sim.exe": "59abd3880e15ebb810e00f2ad4849c47962f37f27a838db44988a669a3a57441",
+    "build/refresh/telemetry_tests.exe": "b7fc23913f2aaeccd99a6803fd57c8f88147f876eb397c614558be51ca7630ee",
+    "build/refresh/telemetry_hal_tests.exe": "dc819ddcac026bafe732ae567bc444520b9b44e8026ad0a4229f20b8cd07703f"
   },
   "scenarios": [
     {
       "id": "none",
       "title": "Nominal telemetry",
       "command": [
-        "build-review/telemetry_sim.exe",
+        "build/refresh/telemetry_sim.exe",
         "--frames",
         "6",
         "--fault",
@@ -145,7 +145,7 @@
       "id": "crc",
       "title": "Corruption detection",
       "command": [
-        "build-review/telemetry_sim.exe",
+        "build/refresh/telemetry_sim.exe",
         "--frames",
         "6",
         "--fault",
@@ -261,7 +261,7 @@
       "id": "range",
       "title": "Semantic range rejection",
       "command": [
-        "build-review/telemetry_sim.exe",
+        "build/refresh/telemetry_sim.exe",
         "--frames",
         "6",
         "--fault",
@@ -377,7 +377,7 @@
       "id": "sequence",
       "title": "Sequence discontinuity and recovery",
       "command": [
-        "build-review/telemetry_sim.exe",
+        "build/refresh/telemetry_sim.exe",
         "--frames",
         "6",
         "--fault",
@@ -493,7 +493,7 @@
       "id": "timeout",
       "title": "Receive outage and recovery",
       "command": [
-        "build-review/telemetry_sim.exe",
+        "build/refresh/telemetry_sim.exe",
         "--frames",
         "6",
         "--fault",
@@ -611,7 +611,7 @@
       "id": "can",
       "title": "CAN controller error and recovery",
       "command": [
-        "build-review/telemetry_sim.exe",
+        "build/refresh/telemetry_sim.exe",
         "--frames",
         "6",
         "--fault",
@@ -722,7 +722,7 @@
       "id": "protocol",
       "title": "C protocol host tests",
       "command": [
-        "build-review/telemetry_tests.exe"
+        "build/refresh/telemetry_tests.exe"
       ],
       "exit_code": 0,
       "cases": [
@@ -755,18 +755,22 @@
           "status": "PASS"
         },
         {
+          "name": "outage persists until acceptance",
+          "status": "PASS"
+        },
+        {
           "name": "timeout transition and timer rollover",
           "status": "PASS"
         }
       ],
-      "total": 8,
-      "stdout": "PASS crc standard check vector\nPASS round trip and byte order\nPASS boundary values\nPASS encoder rejects invalid input\nPASS decoder fault paths\nPASS receiver sequence wrap and recovery\nPASS receiver error counters\nPASS timeout transition and timer rollover\n8 tests, 0 failed assertions\n"
+      "total": 9,
+      "stdout": "PASS crc standard check vector\nPASS round trip and byte order\nPASS boundary values\nPASS encoder rejects invalid input\nPASS decoder fault paths\nPASS receiver sequence wrap and recovery\nPASS receiver error counters\nPASS outage persists until acceptance\nPASS timeout transition and timer rollover\n9 tests, 0 failed assertions\n"
     },
     {
       "id": "hal",
       "title": "STM32 adapter with HAL/CMSIS mocks",
       "command": [
-        "build-review/telemetry_hal_tests.exe"
+        "build/refresh/telemetry_hal_tests.exe"
       ],
       "exit_code": 0,
       "cases": [

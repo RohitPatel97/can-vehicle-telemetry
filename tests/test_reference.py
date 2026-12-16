@@ -117,6 +117,20 @@ class ReceiverReferenceTests(unittest.TestCase):
         receiver.process(encode(self.sample, 2), 20)
         self.assertFalse(receiver.timed_out)
 
+    def test_outage_survives_a_full_tick_cycle_until_acceptance(self) -> None:
+        receiver = Receiver(timeout_ms=32)
+        receiver.process(encode(self.sample, 1), 100)
+        for tick in (133, 0xFFFFFFFF, 100):
+            self.assertTrue(receiver.check_timeout(tick))
+        with self.assertRaises(ProtocolError):
+            receiver.process(encode(self.sample, 3), 101)
+        self.assertTrue(receiver.check_timeout(102))
+        self.assertEqual(receiver.stats.timeout_events, 1)
+        receiver.process(encode(self.sample, 4), 103)
+        self.assertFalse(receiver.check_timeout(135))
+        self.assertTrue(receiver.check_timeout(136))
+        self.assertEqual(receiver.stats.timeout_events, 2)
+
     def test_decode_and_can_errors_are_counted(self) -> None:
         receiver = Receiver(timeout_ms=250)
         frame = bytearray(encode(self.sample, 1))

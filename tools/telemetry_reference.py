@@ -179,11 +179,10 @@ class Receiver:
         if not self.synchronized or self.timeout_ms == 0:
             return False
         elapsed = ((now_ms & 0xFFFFFFFF) - self.last_accepted_ms) & 0xFFFFFFFF
-        expired = elapsed > self.timeout_ms
-        if expired and not self.timed_out:
+        if not self.timed_out and elapsed > self.timeout_ms:
             self.timed_out = True
             self.stats.timeout_events += 1
-        return expired
+        return self.timed_out
 
     def note_can_error(self) -> Status:
         self.stats.can_errors += 1
