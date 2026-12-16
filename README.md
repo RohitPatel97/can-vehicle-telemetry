@@ -49,3 +49,21 @@ simulator modes and 24 Python tests. Hardware timing and bus signaling remain op
 [Frame layout and C API](REFERENCE.md#wire-protocol) · [Test cases](docs/test-cases.md) ·
 [Demo guide](docs/demo-walkthrough.md) · [Hardware checklist](docs/hardware-validation.md) ·
 [Integration example](examples/stm32f446re/main_integration_example.c) · [MIT license](LICENSE)
+
+## Replay through Linux SocketCAN
+
+With a C compiler, Python 3.12, `iproute2` and the `vcan` module on Linux,
+install `python3 -m pip install cantools==40.7.1` in a virtual environment.
+Create a disposable interface once with `sudo ip link add dev vcan0 type vcan`
+and `sudo ip link set vcan0 up`. Run `python3 scripts/socketcan_replay.py`.
+The sender refuses physical interfaces. Remove the temporary device with
+`sudo ip link del vcan0` when finished.
+
+[The DBC](protocol/telemetry.dbc) defines the layout. The C receiver enforces
+CRC, sequence and timeout policy. `build/replay/trace.json` records status,
+gap before processing, accepted sequence (−1 on rejection) and last accepted
+arrival in milliseconds. The clock crossing zero is injected. Actual send
+and receive timestamps use the host monotonic clock in nanoseconds.
+An RX gap over 100 ms counts even if the next frame recovers. Processing
+delay alone does not. On divergence `first-difference.json` keeps the
+shortest failing prefix. Virtual loopback does not measure bus timing.

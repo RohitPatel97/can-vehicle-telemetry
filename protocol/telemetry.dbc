@@ -1,0 +1,17 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: Sensor Receiver
+
+BO_ 801 VehicleTelemetry: 8 Sensor
+ SG_ Sequence : 0|8@1+ (1,0) [0|255] "" Receiver
+ SG_ Speed : 8|16@1+ (0.01,0) [0|300] "km/h" Receiver
+ SG_ Coolant : 24|8@1+ (1,-40) [-40|150] "degC" Receiver
+ SG_ Battery : 32|16@1+ (1,0) [6000|18000] "mV" Receiver
+ SG_ EngineRunning : 48|1@1+ (1,0) [0|1] "" Receiver
+ SG_ Charging : 49|1@1+ (1,0) [0|1] "" Receiver
+ SG_ Reserved : 50|6@1+ (1,0) [0|0] "" Receiver
+ SG_ ApplicationCRC : 56|8@1+ (1,0) [0|255] "" Receiver

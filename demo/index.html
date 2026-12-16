@@ -61,6 +61,14 @@
     </section>
     <footer class="footer"><span>ROHIT PATEL / CAN VEHICLE TELEMETRY<br>Portable C11 · C++ fault injection · STM32 HAL adapter</span><span>OFFLINE · SELF-CONTAINED · NO NETWORK REQUESTS<br id="footer-break"><span id="revision-note">Capture metadata loading</span></span></footer>
     <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <details class="disclosure"><summary>Delayed delivery or a bus outage?</summary>
+      <div class="disclosure-body">
+        <p>Try the 100 ms timeout in the SocketCAN replay. Frame 45 arrives at 30 ms and waits until 170 ms to be processed.
+        Frame 46 already arrived at 110 ms. The 80 ms arrival gap stays inside the limit, even though the queue is slow.</p>
+        <p>Frame 47 arrives at 211 ms. That 101 ms silence crosses the limit.
+        The receiver counts one outage before accepting the recovery frame. These are injected times.</p>
+      </div>
+    </details>
   </main>
   <script type="application/json" id="demo-data">{
   "schema_version": 1,
